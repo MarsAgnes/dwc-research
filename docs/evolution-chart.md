@@ -1,6 +1,6 @@
 # USA YDIE evolution chart
 
-This chart lists all 216 named species, eight egg descriptors, and 477 ordered forward rows from the verified USA cartridge. The SHA-256 is `992d80a2cfde56743c6ec93649719f5f65efc77faefe98a0b98ef82f71bacc02`. **Confirmed** means the row or shared rule follows from the cartridge and the cited evaluator. Numeric species IDs distinguish forms with the same displayed name. Species #187 is listed as **Vikemon (in-game: PileVolcanomon)**; the cartridge text bank uses the in-game name.
+This chart lists all 216 named species, eight egg descriptors, and 477 ordered forward rows from the verified USA cartridge. The SHA-256 is `992d80a2cfde56743c6ec93649719f5f65efc77faefe98a0b98ef82f71bacc02`. **Confirmed** means the row or shared rule follows from the cartridge and the cited evaluator. Numeric species IDs distinguish Digimon with the same displayed name. Species #187 is listed as **Vikemon (in-game: PileVolcanomon)**; the cartridge text bank uses the in-game name.
 
 [Shared rules](#reading-the-rows) · [Eggs](#eggs) · [In-Training I](#in-training-i) · [In-Training II](#in-training-ii) · [Rookie](#rookie) · [Champion](#champion) · [Ultimate](#ultimate) · [Mega](#mega) · [FAQ discrepancies](#faq-discrepancies)
 
@@ -29,15 +29,15 @@ The ROM initializer at `MAIN:0x02098F88` copies 179 headers from source and dest
 | Champ | Mega | 200 G |
 | Master | Mega | 200 G |
 
-### Remembered forms and reversion
+### Remembered Digimon, Memorivolution and reversion
 
 The elapsed evaluator reads the newest and older history entries for the next stage. If a row passes rank and Memory and the newest entry is empty, the row's target stays selected. If only the newest is populated, even C6 picks it and odd C6 keeps the row's target. With both entries, C6 modulo 3 picks older, newest, or the row's target for 0, 1, or 2. The rank and Memory test uses the initial target's cost, and the replacement is committed without a second test. When no row qualifies in a nonempty route table, the newest history entry can supply the target directly without that rank and Memory gate. The source with an empty header and Mega exits bypass this memory search. `OV18:0x0211A2D8`, `OV18:0x0211AA94`, `OV18:0x0211AB4C`, `OV18:0x0211ACEC`, `OV18:0x0211AD7C`.
 
-If an eligible elapsed check yields no evolution or extension, ordinary reversion can produce an egg for Ultimate, Mega, or a form with at least ten battles. A forced reversion also uses the egg outcome. Earlier forms with fewer battles can be removed on the ordinary path. The egg ID is 1 + min(previous reversion count, 6). The counter then increases up to 100. A separate dying timer can reach the same ordinary handler. `OV18:0x0211F56C`, `OV18:0x0211F590`, `OV18:0x0211E048`, `OV18:0x0211E06C`, `OV18:0x0211E0D8`, `OV18:0x021237F8`. [Lifecycle details](lifespan-and-growth.md)
+If an eligible elapsed check yields no evolution or extension, ordinary reversion can produce an egg for Ultimate, Mega, or a Digimon with at least ten battles. A forced reversion also uses the egg outcome. Earlier Digimon with fewer battles can be removed on the ordinary path. The egg ID is 1 + min(previous reversion count, 6). The counter then increases up to 100. A separate dying timer can reach the same ordinary handler. `OV18:0x0211F56C`, `OV18:0x0211F590`, `OV18:0x0211E048`, `OV18:0x0211E06C`, `OV18:0x0211E0D8`, `OV18:0x021237F8`. [Lifecycle details](lifespan-and-growth.md)
 
 ## Eggs
 
-The hatch selector reads the saved In-Training I history slots. With only the newest filled, it selects that form. With both filled, it selects older for even t or newest for odd t, where t = floor(32766 × r / 102) and r comes from RNG channel 0x26 + physical roster slot. If newest is empty, it selects ID 8 + t modulo 20, even if older is filled. This fallback pool includes eight In-Training II IDs. Ordinary reversion produces IDs 1–7. ID 0 is included as a cartridge descriptor. `OV18:0x02118E84`, `OV18:0x021195A0`, `OV18:0x0211E908`, `OV18:0x0211E950`, `OV18:0x0211E984`. The ordinary rank and Memory check belongs to the forward evaluator.
+The hatch selector reads the saved In-Training I history slots. With only the newest filled, it selects that Digimon. With both filled, it selects older for even t or newest for odd t, where t = floor(32766 × r / 102) and r comes from RNG channel 0x26 + physical roster slot. If newest is empty, it selects ID 8 + t modulo 20, even if older is filled. This fallback pool includes eight In-Training II IDs. Ordinary reversion produces IDs 1–7. ID 0 is included as a cartridge descriptor. `OV18:0x02118E84`, `OV18:0x021195A0`, `OV18:0x0211E908`, `OV18:0x0211E950`, `OV18:0x0211E984`. The ordinary rank and Memory check belongs to the forward evaluator.
 
 | Source | Hatch trigger | Label | Evidence |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ The hatch selector reads the saved In-Training I history slots. With only the ne
 
 The empty-newest hatch pool uses the following IDs in remainder order.
 
-| ID | USA form | Stage | ID | USA form | Stage |
+| ID | USA Digimon | Stage | ID | USA Digimon | Stage |
 | ---: | --- | --- | ---: | --- | --- |
 | 8 | Zurumon | In-Training I | 18 | Yuramon | In-Training I |
 | 9 | Choromon | In-Training I | 19 | Petitmon | In-Training I |
@@ -69,7 +69,7 @@ The empty-newest hatch pool uses the following IDs in remainder order.
 
 12 species. The elapsed check uses growth >1440 before any extension.
 
-| From | Order | Proposed form | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
+| From | Order | Proposed Digimon | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
 | --- | ---: | --- | --- | --- | ---: | --- | --- | --- |
 | Zurumon (8) | 1 | Kapurimon (20) | Event or elapsed | Green | 14 | Machine AP ≥20 | Confirmed · `MAIN:0x020A6C8C` | — |
 | Zurumon (8) | 2 | Pagumon (26) | Event or elapsed | Green | 12 | Dark AP ≥20 | Confirmed · `MAIN:0x020A6CC8` | V1.1 thresholds L162 |
@@ -112,7 +112,7 @@ The empty-newest hatch pool uses the following IDs in remainder order.
 
 14 species. The elapsed check uses growth >5760 before any extension.
 
-| From | Order | Proposed form | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
+| From | Order | Proposed Digimon | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
 | --- | ---: | --- | --- | --- | ---: | --- | --- | --- |
 | Kapurimon (20) | 1 | Armadillomon (35) | Event or elapsed | Green | 16 | Battles ≥3 | Confirmed · `MAIN:0x020A92FC` | — |
 | Kapurimon (20) | 2 | Gotsumon (45) | Event or elapsed | Green | 16 | Machine AP ≥20 | Confirmed · `MAIN:0x020A9338` | — |
@@ -171,7 +171,7 @@ The empty-newest hatch pool uses the following IDs in remainder order.
 
 38 species. The elapsed check uses growth >11520 before any extension.
 
-| From | Order | Proposed form | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
+| From | Order | Proposed Digimon | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
 | --- | ---: | --- | --- | --- | ---: | --- | --- | --- |
 | Agumon (34) | 1 | GeoGreymon (96) | Event or elapsed | Red | 16 | Dragon AP ≥20, Battles ≥6 | Confirmed · `MAIN:0x020A830C` | V1.1 order |
 | Agumon (34) | 2 | Greymon (87) | Event or elapsed | Red | 16 | Battles ≥6 | Confirmed · `MAIN:0x020A8348` | V1.1 order |
@@ -322,7 +322,7 @@ The empty-newest hatch pool uses the following IDs in remainder order.
 
 64 species. The elapsed check uses growth >17280 before any extension.
 
-| From | Order | Proposed form | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
+| From | Order | Proposed Digimon | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
 | --- | ---: | --- | --- | --- | ---: | --- | --- | --- |
 | Ankylomon (72) | 1 | Triceramon (152) | Event or elapsed | Bronze | 20 | Battles ≥8 | Confirmed · `MAIN:0x020A4748` | V1.1 order |
 | Ankylomon (72) | 2 | Scorpiomon (137) | Event or elapsed | Bronze | 32 | Aquatic AP ≥30 | Confirmed · `MAIN:0x020A4784` | V1.1 order |
@@ -510,7 +510,7 @@ The empty-newest hatch pool uses the following IDs in remainder order.
 
 51 species. The elapsed check uses growth >24480 before any extension.
 
-| From | Order | Proposed form | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
+| From | Order | Proposed Digimon | Trigger | Minimum rank | Target G | Additional tests | Label and ROM row | FAQ flag |
 | --- | ---: | --- | --- | --- | ---: | --- | --- | --- |
 | MegaKabuterimon (136) | 1 | HerculesKabuterimon (207) | Event or elapsed | Gold | 32 | InsectPlant AP ≥60, Battles ≥18, Win ≥50%, Reversions ≥1 | Confirmed · `MAIN:0x020A2D08` | V1.8 50% equality |
 | Scorpiomon (137) | 1 | Pukumon (203) | Elapsed only | Gold | 18 | — | Confirmed · `MAIN:0x020A2D44` | — |
@@ -582,7 +582,7 @@ The empty-newest hatch pool uses the following IDs in remainder order.
 
 Mega has no fixed forward route. The evaluator exits at stage 6. The shared reversion rules still apply. `OV18:0x0211A2A4`
 
-| ID | USA form | Label | Species descriptor |
+| ID | USA Digimon | Label | Species descriptor |
 | ---: | --- | --- | --- |
 | 187 | Vikemon (in-game: PileVolcanomon) | Confirmed | `MAIN:0x020C79E4` |
 | 188 | Valkyrimon | Confirmed | `MAIN:0x020C7A68` |
@@ -626,7 +626,7 @@ Mega has no fixed forward route. The evaluator exits at stage 6. The shared reve
 
 - **FAQ v1.8 #18, Moonmon and Gizamon.** Moonmon checks BlackAgumon's three battles first, then Gazimon's 20 Aquatic AP. Gizamon's four targets are Devidramon, Seadramon, Shellmon and Gesomon. The similarly named Gazimon has a 20 Beast AP route to Virus Garurumon. `MAIN:0x020A7448`, `MAIN:0x020A7484`, `MAIN:0x020A79AC`, `MAIN:0x020A7718`, `OV18:0x0211A42C`. [Strayfang007 FAQ v1.8](https://gamefaqs.gamespot.com/boards/943756-digimon-world-championship/45836974)
 - **FAQ v1.8 #16, win percentage.** All 46 rows with a 50% requirement accept exactly 50%. The other two nonzero ratio requirements are 70%, also inclusive. The Coredramon routes also require ten counted battles. This applies separately from the rank and Memory gates. `OV18:0x0211A864`, `MAIN:0x020A38C0`, `MAIN:0x020A3938`. [FAQ v1.8](https://gamefaqs.gamespot.com/boards/943756-digimon-world-championship/45836974)
-- **FAQ v1.8 #12 and #15, remembered forms and elapsed time.** The next-stage history selection uses the branches above. A higher-stage catch can populate earlier memory via reverse-route data. Ordinary reversion preserves both history and nature. The age trigger compares growth against the current limit; the calendar date varies with growth credited by each activity. `MAIN:0x02062404`, `MAIN:0x020631E4`, `MAIN:0x02063308`, `OV18:0x0211AB4C`, `OV18:0x0211F4E8`. [FAQ v1.8](https://gamefaqs.gamespot.com/boards/943756-digimon-world-championship/45836974)
+- **FAQ v1.8 #12 and #15, remembered Digimon and elapsed time.** The next-stage history selection uses the branches above. A higher-stage catch can populate earlier memory via reverse-route data. Ordinary reversion preserves both history and nature. The age trigger compares growth against the current limit; the calendar date varies with growth credited by each activity. `MAIN:0x02062404`, `MAIN:0x020631E4`, `MAIN:0x02063308`, `OV18:0x0211AB4C`, `OV18:0x0211F4E8`. [FAQ v1.8](https://gamefaqs.gamespot.com/boards/943756-digimon-world-championship/45836974)
 - **Linked Evolutions FAQ V1.1, Moonmon order.** The displayed order puts Gazimon first. USA checks the BlackAgumon row before the Gazimon row. `MAIN:0x020A7448`, `MAIN:0x020A7484`, `OV18:0x0211ACE0`. [Evolutions FAQ V1.1](https://gamefaqs.gamespot.com/boards/943756-digimon-world-championship/45154090)
 - **Linked Evolutions FAQ V1.1, Wingdramon and Groundramon.** The guide's one-AP entries omit the USA 60 Vaccine or Virus AP, 18 battles and one reversion requirements. These three requirements agree with strayfang007's v1.8. The USA text calls the Groundramon target Brakedramon. `MAIN:0x020A335C`, `MAIN:0x020A3398`, `OV18:0x0211A378`. [Evolutions FAQ V1.1](https://gamefaqs.gamespot.com/boards/943756-digimon-world-championship/45154090)
 

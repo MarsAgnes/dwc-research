@@ -22,8 +22,8 @@ Partial questions are #2, #36, #41, #54, #59, and #60. The Hypothesis is #55 (te
 
 Other documented totals, all checked against the files in this repository:
 
-- **216** named species and **8** egg descriptors, with **477** ordered forward evolution routes (323 that can trigger from an event or from age, 154 that trigger from age only). One form, Vademon, has an empty route header. Source: [`docs/evolution-chart.md`](docs/evolution-chart.md).
-- **16** ordinary hunt areas, **4** seasons, and **2** scene lists per area, giving **128** encounter pools and **1,342** listed encounter rows covering **142** distinct forms. Source: [`docs/encounter-guide.md`](docs/encounter-guide.md) and [`docs/data/ordinary-hunt-encounters.csv`](docs/data/ordinary-hunt-encounters.csv).
+- **216** named species and **8** egg descriptors, with **477** ordered forward evolution routes (323 that can trigger from an event or from age, 154 that trigger from age only). One Digimon, Vademon, has an empty route header. Source: [`docs/evolution-chart.md`](docs/evolution-chart.md).
+- **16** ordinary hunt areas, **4** seasons, and **2** scene lists per area, giving **128** encounter pools and **1,342** listed encounter rows covering **142** distinct Digimon. Source: [`docs/encounter-guide.md`](docs/encounter-guide.md) and [`docs/data/ordinary-hunt-encounters.csv`](docs/data/ordinary-hunt-encounters.csv).
 
 Addresses are written as `MODULE:0xADDR`, for example `OV18:0x0211F080` or `MAIN:0x020C1978`.
 
@@ -42,7 +42,7 @@ This repository does not include a ROM, save files, game assets, or bulk Ghidra 
 A few results that are useful even if you never open the tables:
 
 - **Growth, not the calendar, is the age clock.** While you raise a Digimon, growth rises by 1 every 2 in-game minutes (about 450 from 07:00 to 22:00) and by 540 when the next day starts at 07:00. Hunting or battling adds 1 per minute. A Mega reverts once growth passes 30,240, which is about the morning of day 31 on a full raising schedule. See [`docs/lifespan-and-growth.md`](docs/lifespan-and-growth.md).
-- **One lifespan extension per form**, from In-Training through Ultimate. Eggs and Megas never get it. A hidden care score from 0 to 100 must be at least 50 when the Digimon grows old, unless a rank-blocked evolution grants the extension instead. See [`docs/care-score.md`](docs/care-score.md).
+- **One lifespan extension per stage**, from In-Training through Ultimate. Eggs and Megas never get it. A hidden care score from 0 to 100 must be at least 50 when the Digimon grows old, unless a rank-blocked evolution grants the extension instead. See [`docs/care-score.md`](docs/care-score.md).
 - **Ordinary hit damage** is `trunc((floor(5A/2) − G) × P / 100)`, then a 1.20 arena-affinity multiplier, a 1.5× critical, and up to +9.9% variance. See [`docs/battle-system.md`](docs/battle-system.md).
 - **“Strongest” is not one number.** FAQ #54 compares several measures, including a 7,735 stat-cap total shared by Slayerdramon and Gallantmon, and a 1,957 base hit for ZeedGarurumon, rather than naming a single winner.
 

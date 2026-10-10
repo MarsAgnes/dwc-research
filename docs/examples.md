@@ -111,7 +111,7 @@ The instruction bytes of the compare itself were not in the decompiler export, s
 
 ## 3. Eggs and Megas never get a lifespan extension
 
-`OV18:0x0211A288`. The species stage is read from the descriptor at `+0x0C`. If it is 0 (egg) or 6 (Mega), the function never enters the extension path and later returns 0. On the elapsed path, a form that does qualify still needs a care score of at least 50 at creature `+0x20`.
+`OV18:0x0211A288`. The species stage is read from the descriptor at `+0x0C`. If it is 0 (egg) or 6 (Mega), the function never enters the extension path and later returns 0. On the elapsed path, a Digimon that does qualify still needs a care score of at least 50 at creature `+0x20`.
 
 Documented in [`care-score.md`](care-score.md).
 

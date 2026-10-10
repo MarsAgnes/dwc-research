@@ -16,7 +16,7 @@ A quiet Mega that stays in its cage through full raising days therefore gains ab
 
 ## Base growth limits
 
-Each species descriptor stores a base limit at `MAIN:0x020C1978` + (species ID × `0x84`) + `0x28`. Before any extension, the elapsed (age) check uses these thresholds, which are shared by every form of that stage:
+Each species descriptor stores a base limit at `MAIN:0x020C1978` + (species ID × `0x84`) + `0x28`. Before any extension, the elapsed (age) check uses these thresholds, which are shared by every Digimon of that stage:
 
 | Stage | Species in the USA chart | Base limit (growth must exceed this) |
 | --- | ---: | ---: |
@@ -35,7 +35,7 @@ A Mega on the 990-a-day raising schedule crosses 30,240 on about the morning of 
 
 The age check lives in `OV18:0x0211F080`. It reverts or evolves once the cached limit at actor `+0x428` is **strictly less than** growth at creature `+0x194`, and only when the clock is running and the raising scene is in a state that allows the check (`MAIN:0x0207B3A0`, `OV18:0x0211E698`). The helper that times the check rejects 21:30 through 21:59.
 
-Forward Digivolution resets growth to zero, clears the used-extension flag, and installs the new form's base limit (`MAIN:0x02063388`, `MAIN:0x020635F4`, `OV18:0x0211EB5C`). Waiting can still trigger an age-based evolution first.
+Forward Digivolution resets growth to zero, clears the used-extension flag, and installs the new stage's base limit (`MAIN:0x02063388`, `MAIN:0x020635F4`, `OV18:0x0211EB5C`). Waiting can still trigger an age-based evolution first.
 
 
 ## When Digivolution is checked
@@ -46,7 +46,7 @@ If a Digimon meets a route's requirements after the last check, waiting on the r
 
 ## Lifespan extensions
 
-In-Training I through Ultimate can receive **one** extension per form. Eggs and Megas cannot. After a successful extension the limits become:
+In-Training I through Ultimate can receive **one** extension per stage. Eggs and Megas cannot. After a successful extension the limits become:
 
 | Stage | Extended limit |
 | --- | ---: |
@@ -56,6 +56,6 @@ In-Training I through Ultimate can receive **one** extension per form. Eggs and 
 | Champion | 24,480 |
 | Ultimate | 30,240 |
 
-For an Ultimate, that is **5,760** extra growth: about six days on the full raising schedule, or five if you end every day at 15:10 or noon. A Mega that evolves from an extended Ultimate starts a fresh lifespan at growth zero, with no further extension.
+For an Ultimate, that is **5,760** extra growth: about six days on the full raising schedule, or five if you end every day at 15:10 or noon. The five-day case works because ending a day early credits the skipped minutes at one growth per minute, which is twice the normal raising rate, and the 540 overnight bonus still applies (`OV18:0x021176B8`, `OV18:0x0211764C`, `MAIN:0x02084B74`). A Mega that evolves from an extended Ultimate starts a fresh lifespan at growth zero, with no further extension.
 
 The care score that often gates the extension is described in [`care-score.md`](care-score.md).

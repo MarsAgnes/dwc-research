@@ -262,7 +262,7 @@ The [filterable CSV](data/ordinary-hunt-encounters.csv) gives one row per Digimo
 
 ## Where to find each Digimon
 
-Pick a listed area and season, then check the area table for the clock window. Day and Night here mean the game's two area lists. When both list the same seasons, visit at any hunt hour. The index includes all 216 hatched forms. Forms without an ordinary pool entry are covered by the [evolution chart](evolution-chart.md).
+Pick a listed area and season, then check the area table for the clock window. Day and Night here mean the game's two area lists. When both list the same seasons, visit at any hunt hour. The index includes all 216 hatched Digimon. Digimon without an ordinary pool entry are covered by the [evolution chart](evolution-chart.md).
 
 | Digimon | Stage | Ordinary hunt locations | Evidence |
 | --- | --- | --- | --- |
@@ -485,8 +485,8 @@ Pick a listed area and season, then check the area table for the clock window. D
 
 ## Source tables
 
-- USA YDIE. 16 ordinary hunt areas × 4 seasons × 2 scene variants = 128 pools. The 1,342 pool entries list 142 distinct forms. The tutorial uses separate scene 32.
+- USA YDIE. 16 ordinary hunt areas × 4 seasons × 2 scene variants = 128 pools. The 1,342 pool entries list 142 distinct Digimon. The tutorial uses separate scene 32.
 - **Area and unlock** · Gate rows at `MAIN:0x020C9B5C`. `MAIN:0x02066F08` initializes the starter gates. `OV08:0x02114A58` queues new gates, `OV08:0x021163C0` saves the unlock, and `OV12:0x02116A98` checks it. Title Match visibility and names use `MAIN:0x02088998` and `MAIN:0x020CD608`.
 - **Time and season** · `OV18:0x021175D8` freezes the clock. `OV12:0x02114C10` and `OV12:0x0211627C` pick the scene by gate and hour. `MAIN:0x0207B3C0` returns the season, with four eight-day seasons at `MAIN:0x020C9050`.
-- **Roster and shares** · `OV00:0x02121D9C` looks up the pool through `MAIN:0x020CCB04`. `OV00:0x0212312C` expands starting weights and applies saved reductions. `MAIN:0x020C1978` supplies stages and form keys. `OV00:0x0212E82C` uses the USA text bank for names.
+- **Roster and shares** · `OV00:0x02121D9C` looks up the pool through `MAIN:0x020CCB04`. `OV00:0x0212312C` expands starting weights and applies saved reductions. `MAIN:0x020C1978` supplies stages and species keys. `OV00:0x0212E82C` uses the USA text bank for names.
 - ROM SHA-256 `992d80a2cfde56743c6ec93649719f5f65efc77faefe98a0b98ef82f71bacc02`.

@@ -1,6 +1,6 @@
 # Care score and lifespan extension
 
-Each Digimon has a hidden **care score** from 0 to 100, stored at creature `+0x20`. From In-Training through Ultimate, the game can grant **one lifespan extension per form** when the Digimon grows old. Eggs and Megas never receive it (`OV18:0x0211A288` returns before any extension when the species stage at descriptor `+0x0C` is 0 or 6).
+Each Digimon has a hidden **care score** from 0 to 100, stored at creature `+0x20`. From In-Training through Ultimate, the game can grant **one lifespan extension per stage** when the Digimon grows old. Eggs and Megas never receive it (`OV18:0x0211A288` returns before any extension when the species stage at descriptor `+0x0C` is 0 or 6).
 
 On the ordinary age path (and on the fallback that runs when no evolution route qualifies), the score must be **at least 50**. If the Digimon already qualifies to Digivolve but your Tamer Rank is too low, the game can grant the extension in that situation without the same score compare.
 
@@ -8,7 +8,7 @@ These rules are documented from static analysis. FAQ #8 describes them for playe
 
 ## What the extension does
 
-The extension raises the current form's growth limit. For an Ultimate, that is **+5,760** growth (24,480 becomes 30,240), or about six full raising days. The new limit is written to actor `+0x428`. See [`lifespan-and-growth.md`](lifespan-and-growth.md) for the limits at every stage.
+The extension raises the current stage's growth limit. For an Ultimate, that is **+5,760** growth (24,480 becomes 30,240), or about six full raising days. The new limit is written to actor `+0x428`. See [`lifespan-and-growth.md`](lifespan-and-growth.md) for the limits at every stage.
 
 ## What raises or lowers the score
 
