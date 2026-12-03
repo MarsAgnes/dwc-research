@@ -8,8 +8,6 @@ The questions come from [strayfang007's GameFAQs FAQ v1.8](https://gamefaqs.game
 
 **This is an unofficial fan research project.** It is not affiliated with or endorsed by BANDAI, Toei Animation, Nintendo, or any other rights holder. *Digimon* is the property of its owners.
 
-A license has not been chosen yet and should be decided before this repository is published.
-
 ## Progress
 
 All 61 FAQ questions have an answer. The labels below come from **static analysis** of the decompiled code and data, not from live play or an emulator replay.
@@ -63,3 +61,9 @@ python3 tools/build_evolution_chart.py /path/to/your/dump.nds --check
 ## What's next
 
 See [`ROADMAP.md`](ROADMAP.md). The main remaining work is a few cartridge-byte checks that the decompiler export did not contain, and live-play confirmation of the Partial FAQ items that cannot be settled from the files alone.
+
+## License
+
+The documentation and data in this repository are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by MarsAgnes. See [LICENSE](LICENSE) for the full legal code.
+
+*Digimon World Championship* and its contents belong to Bandai Namco and are not covered by this license. This repository does not include any game files.
