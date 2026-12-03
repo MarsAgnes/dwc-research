@@ -1,0 +1,17 @@
+# Game images and saves. Use your own legally dumped USA cartridge.
+*.nds
+*.sav
+*.dsv
+*.dsv.bak
+*.srm
+
+# Bulk decompiler or Ghidra exports stay out of this showcase.
+exports/
+exported/
+*.gpr
+*.rep
+
+# Tooling noise
+__pycache__/
+*.pyc
+.DS_Store
